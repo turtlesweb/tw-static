@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /_templates/
+Disallow: /api/
+Disallow: /functions/
+
+Sitemap: https://turtlesweb.com/sitemap-index.xml
+

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Proof | Turtles Web</title>
+    <style>
+        /* Import clean sans-serif font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ------------------------------------- */
+        /* NAVBAR STYLES (MATCHING HOMEPAGE)     */
+        /* ------------------------------------- */
+        .navbar-wrapper { position: absolute; top: 0; left: 0; width: 100%; display: flex; justify-content: center; z-index: 100; }
+        .navbar { margin-top: 32px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #eaeaea; border-radius: 50px; padding: 12px 28px; display: flex; align-items: center; gap: 48px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03); }
+        .nav-logo { font-weight: 700; font-size: 16px; color: #111; cursor: pointer; letter-spacing: -0.5px; text-decoration: none;}
+        .nav-links { list-style: none; display: flex; gap: 28px; }
+        .nav-links li a { text-decoration: none; color: #777; font-size: 13px; font-weight: 500; transition: color 0.2s ease; }
+        .nav-links li a:hover { color: #111; }
+
+        /* ------------------------------------- */
+        /* HERO SECTION                          */
+        /* ------------------------------------- */
+        .archive-hero {
+            padding: 220px 40px 120px 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #111;
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+        }
+        .hero-title {
+            font-size: clamp(56px, 8vw, 110px);
+            font-weight: 700;
+            letter-spacing: -3px;
+            line-height: 1;
+            color: #111;
+            margin-bottom: 24px;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ------------------------------------- */
+        /* DARK BENTO BOX SHOWCASE               */
+        /* ------------------------------------- */
+        .showcase-wrapper {
+            background-color: #050505;
+            padding: 120px 40px;
+        }
+
+        .showcase-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 160px; /* Massive gap between projects */
+        }
+
+        .project-bento {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        /* Bento Header */
+        .b-header {
+            grid-column: span 12;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 24px;
+            margin-bottom: 12px;
+        }
+        .b-title {
+            font-size: 48px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -1.5px;
+            line-height: 1;
+        }
+        .b-tags {
+            display: flex;
+            gap: 12px;
+        }
+        .b-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #aaa;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+        }
+
+        /* Bento Cards Common */
+        .b-card {
+            background: #111111;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        .b-card:hover {
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+
+        /* Specific Bento Placements */
+        .b-image {
+            grid-column: span 8;
+            height: 480px;
+            position: relative;
+        }
+        .b-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .b-card:hover.b-image img {
+            transform: scale(1.03);
+        }
+
+        .b-story {
+            grid-column: span 4;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .story-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+        .story-label.highlight { color: #888; }
+        .b-story p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #aaa;
+            margin-bottom: 24px;
+        }
+        .b-story p:last-child { margin-bottom: 0; }
+        .b-story strong { color: #ffffff; font-weight: 500; }
+
+        .b-stat {
+            grid-column: span 4;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 200px;
+        }
+        .stat-num {
+            font-size: 56px;
+            font-weight: 600;
+            letter-spacing: -2px;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #777777 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-desc {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* Alternating Layout for Project 2 */
+        .project-bento.mirrored .b-image { grid-column: 5 / 13; grid-row: 2; }
+        .project-bento.mirrored .b-story { grid-column: 1 / 5; grid-row: 2; }
+
+
+        /* ------------------------------------- */
+        /* DIRECT ORDER CTA (BLACK BG)           */
+        /* ------------------------------------- */
+        .direct-cta {
+            background-color: #050505;
+            padding: 80px 40px 160px 40px;
+            text-align: center;
+        }
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 120px;
+        }
+        .cta-title {
+            font-size: clamp(40px, 6vw, 64px);
+            font-weight: 600;
+            letter-spacing: -2px;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+        .cta-desc {
+            font-size: 18px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 48px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-massive {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            color: #000000;
+            padding: 24px 48px;
+            border-radius: 100px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-massive:hover {
+            background: #e0e0e0;
+            transform: translateY(-4px);
+        }
+        .btn-massive svg {
+            transition: transform 0.3s ease;
+        }
+        .btn-massive:hover svg {
+            transform: translateX(4px);
+        }
+
+
+        /* ------------------------------------- */
+        /* CINEMATIC REVEAL FOOTER               */
+        /* ------------------------------------- */
+        .site-footer { background-color: #000000; color: #ffffff; position: relative; }
+        .footer-visual-spacer { width: 100%; height: 50vh; background-image: url('https://res.cloudinary.com/djxcfeqsb/image/upload/v1784971059/Mountain_valley_with_dirt_path_202607251445_hm3xot.jpg'); background-size: cover; background-position: center center; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%); }
+        .footer-content { max-width: 1280px; margin: 0 auto; padding: 0 40px 60px 40px; position: relative; z-index: 2; }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 80px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 80px; }
+        .footer-huge-text { font-size: clamp(48px, 6vw, 96px); font-weight: 600; letter-spacing: -2px; line-height: 1.05; color: #ffffff; }
+        .footer-huge-text .text-italic { font-style: italic; font-weight: 400; color: rgba(255, 255, 255, 0.5); }
+        .footer-giant-btn { display: inline-flex; align-items: center; gap: 16px; background: #ffffff; color: #000000; padding: 24px 48px; border-radius: 100px; font-size: 18px; font-weight: 600; text-decoration: none; transition: transform 0.3s ease, background 0.3s ease; }
+        .footer-giant-btn:hover { transform: translateY(-4px); background: #f0f0f0; }
+        
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 80px; margin-bottom: 80px; }
+        .brand-col .footer-logo { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 16px; color: #ffffff; }
+        .brand-col p { color: rgba(255, 255, 255, 0.6); font-size: 15px; line-height: 1.6; max-width: 320px; }
+        .footer-col h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 24px; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .footer-col a, .footer-col .address-text { color: #e0e0e0; text-decoration: none; font-size: 16px; transition: color 0.3s ease; line-height: 1.5; }
+        .footer-col a:hover { color: #ffffff; }
+        
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 32px; font-size: 13px; color: rgba(255, 255, 255, 0.5); }
+        .footer-legal { display: flex; gap: 32px; }
+        .footer-legal a { color: rgba(255, 255, 255, 0.5); text-decoration: none; transition: color 0.3s ease; }
+        .footer-legal a:hover { color: #ffffff; }
+
+        /* ------------------------------------- */
+        /* RESPONSIVE MEDIA QUERIES              */
+        /* ------------------------------------- */
+        @media (max-width: 1024px) {
+            .b-image { grid-column: span 12; grid-row: auto !important; height: 400px; }
+            .b-story { grid-column: span 12; grid-row: auto !important; }
+            .b-stat { grid-column: span 4; }
+            .project-bento.mirrored .b-image, .project-bento.mirrored .b-story { grid-column: span 12; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .brand-col { grid-column: 1 / 3; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 16px; padding: 16px 24px; border-radius: 20px; margin-top: 16px; }
+            .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            
+            .archive-hero { padding: 180px 24px 80px 24px; }
+            .showcase-wrapper { padding: 60px 24px; }
+            .showcase-container { gap: 80px; }
+            
+            .b-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .b-title { font-size: 36px; }
+            .b-tags { flex-wrap: wrap; }
+            
+            .b-image { height: 300px; }
+            .b-stat { grid-column: span 12; min-height: auto; }
+            .stat-num { font-size: 48px; }
+
+            .direct-cta { padding: 40px 24px 100px 24px; }
+            .cta-content { padding-top: 80px; }
+            .btn-massive { width: 100%; justify-content: center; }
+
+            .footer-visual-spacer { height: 40vh; }
+            .footer-top { flex-direction: column; align-items: flex-start; gap: 40px; padding-bottom: 40px; margin-bottom: 40px; }
+            .footer-giant-btn { width: 100%; justify-content: center; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 40px; }
+            .brand-col { grid-column: auto; }
+            .footer-bottom { flex-direction: column; gap: 24px; text-align: center; }
+            .footer-content { padding: 0 24px 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAVBAR -->
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">Turtles Web</a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#" style="color: #111; font-weight: 600;">Case Studies</a></li>
+                <li><a href="#">Insights</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- MINIMAL HERO -->
+    <header class="archive-hero">
+        <span class="hero-badge">Zero Fluff. Pure ROI.</span>
+        <h1 class="hero-title">The Proof.</h1>
+        <p class="hero-subtitle">We don't force you to read endless blog posts to see our value. Scroll down to see the exact challenges, our 80/20 solutions, and the hard numbers we delivered.</p>
+    </header>
+
+    <!-- BENTO BOX SHOWCASE (DARK MODE) -->
+    <section class="showcase-wrapper">
+        <div class="showcase-container">
+
+            <!-- PROJECT 01: STEEL MUMBAI -->
+            <div class="project-bento">
+                <div class="b-header">
+                    <h2 class="b-title">Steel Mumbai</h2>
+                    <div class="b-tags">
+                        <span class="b-tag">SEO & AEO</span>
+                        <span class="b-tag">Web Dev</span>
+                    </div>
+                </div>
+                
+                <div class="b-card b-image">
+                    <img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kit-Placeholder-1920x1200-1-scaled-1.png" alt="Steel Mumbai Asset">
+                </div>
+                
+                <div class="b-card b-story">
+                    <span class="story-label highlight">The Bottleneck</span>
+                    <p>A massive physical distributor losing out to competitors digitally because they relied strictly on word-of-mouth.</p>
+                    <br>
+                    <span class="story-label">Our 80/20 Intervention</span>
+                    <p>We built a <strong>hyper-fast, headless digital asset</strong> and optimized their technical data for AI Search Engines (AEO), making them the instant authority online.</p>
+                </div>
+
+                <div class="b-card b-stat">
+                    <span class="stat-num">+300%</span>
+                    <span class="stat-desc">Increase in high-ticket organic B2B leads in 6 months.</span>
+                </div>
+                
+                <div class="b-card b-stat">
+                    <span class="stat-num">1.2M</span>
+                    <span class="stat-desc">Monthly organic impressions captured via technical SEO.</span>
+                </div>
+                
+                <div class="b-card b-stat">
+                    <span class="stat-num">80%</span>
+                    <span class="stat-desc">Reduction in manual work via integrated custom AI CRM.</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 02: SHRUSHTI METAL (MIRRORED LAYOUT) -->
+            <div class="project-bento mirrored">
+                <div class="b-header">
+                    <h2 class="b-title">Shrushti Metal</h2>
+                    <div class="b-tags">
+                        <span class="b-tag">AI CRM</span>
+                        <span class="b-tag">Automation</span>
+                    </div>
+                </div>
+                
+                <div class="b-card b-story">
+                    <span class="story-label highlight">The Bottleneck</span>
+                    <p>Their sales team was drowning in unqualified leads, wasting hundreds of hours on manual data entry and follow-ups.</p>
+                    <br>
+                    <span class="story-label">Our 80/20 Intervention</span>
+                    <p>We deployed a <strong>custom AI-driven CRM workflow</strong> that catches, qualifies, and follows up with incoming leads instantly—without a single human click.</p>
+                </div>
+
+                <div class="b-card b-image">
+                    <img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Placeholder-Landscape.png" alt="Shrushti Metal Automation">
+                </div>
+
+                <div class="b-card b-stat">
+                    <span class="stat-num">120+</span>
+                    <span class="stat-desc">Hours of manual admin work saved per month.</span>
+                </div>
+                
+                <div class="b-card b-stat">
+                    <span class="stat-num">2.5x</span>
+                    <span class="stat-desc">Boost in lead-to-close rate by filtering out bad fits.</span>
+                </div>
+                
+                <div class="b-card b-stat">
+                    <span class="stat-num">14 Days</span>
+                    <span class="stat-desc">Total time required to build and deploy the entire pipeline.</span>
+                </div>
+            </div>
+
+            <!-- PROJECT 03: ZELOVITA -->
+            <div class="project-bento">
+                <div class="b-header">
+                    <h2 class="b-title">Zelovita SaaS</h2>
+                    <div class="b-tags">
+                        <span class="b-tag">Full-Stack SaaS</span>
+                        <span class="b-tag">UI / UX</span>
+                    </div>
+                </div>
+                
+                <div class="b-card b-image">
+                    <img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kit-Placeholder-X2-1280x800-1.png" alt="Zelovita Dashboard">
+                </div>
+                
+                <div class="b-card b-story">
+                    <span class="story-label highlight">The Bottleneck</span>
+                    <p>A clunky, monolithic tech stack was causing server crashes during peak load, leading to massive user churn.</p>
+                    <br>
+                    <span class="story-label">Our 80/20 Intervention</span>
+                    <p>We completely refactored their app into a <strong>scalable serverless infrastructure</strong> and applied a frictionless UI overhaul to retain enterprise users.</p>
+                </div>
+
+                <div class="b-card b-stat">
+                    <span class="stat-num">99.9%</span>
+                    <span class="stat-desc">Guaranteed uptime achieved during extreme traffic spikes.</span>
+                </div>
+                
+                <div class="b-card b-stat">
+                    <span class="stat-num">10x</span>
+                    <span class="stat-desc">Faster application speeds, securing perfect Web Vitals.</span>
+                </div>
+                
+                <div class="b-card b-stat">
+                    <span class="stat-num">-65%</span>
+                    <span class="stat-desc">Drop in user churn within the first 30 days of launch.</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIRECT ORDER CTA -->
+    <section class="direct-cta">
+        <div class="cta-content">
+            <h2 class="cta-title">Enough reading.<br>Let's scale your brand.</h2>
+            <p class="cta-desc">You have seen the numbers. If you want a digital asset engineered for maximum ROI without the traditional agency bloat, we are ready to build it.</p>
+            <a href="#" class="btn-massive">
+                Start your project 
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- CINEMATIC REVEAL FOOTER -->
+    <footer class="site-footer">
+        
+        <!-- The visual spacer handles the image and fades perfectly into black -->
+        <div class="footer-visual-spacer"></div>
+
+        <!-- The content zone is pure black, guaranteeing perfect readability -->
+        <div class="footer-content">
+            
+            <div class="footer-top">
+                <h2 class="footer-huge-text">Ready to outrank <br> <span class="text-italic">rabbits?</span></h2>
+                <a href="#" class="footer-giant-btn">
+                    Start a project 
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+
+            <div class="footer-grid">
+                
+                <div class="brand-col">
+                    <h3 class="footer-logo">Turtles Web</h3>
+                    <p>We focus on the 20% of effort that drives 80% of your digital growth.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@turtlesweb.com">hello@turtlesweb.com</a></li>
+                        <li><a href="tel:+919978672790">+91 9978672790</a></li>
+                        <li><span class="address-text">004/22, D-Avenue, Global City,<br>Virar West, Mumbai MMR 401303</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/turtles-web/">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/theturtlesweb">Instagram</a></li>
+                        <li><a href="https://www.threads.com/@theturtlesweb">Threads</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Turtles Web. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

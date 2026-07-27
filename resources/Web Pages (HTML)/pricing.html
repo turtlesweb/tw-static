@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start a Project | Turtles Web</title>
+    <style>
+        /* Import premium clean sans-serif font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Initial Page Entrance Animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.30s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------------------------------------- */
+        /* NAVBAR & HERO SECTION (FIXED CONTRAST) */
+        /* ------------------------------------- */
+        .hero-section {
+            position: relative;
+            min-height: 90vh; /* Taller hero to push mountains lower */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: 
+                linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.85) 45%, rgba(255,255,255,0) 80%, rgba(255,255,255,1) 100%),
+                url('https://res.cloudinary.com/djxcfeqsb/image/upload/v1784916799/Valley_with_dirt_path_2K_202607242106_wd1l5a.jpg');
+            background-size: cover;
+            background-position: center 25%; /* Lowers mountain ridge out of text area */
+            background-repeat: no-repeat;
+            width: 100%;
+        }
+
+        .navbar { 
+            margin-top: 32px; 
+            background: #ffffff; 
+            border: 1px solid #eaeaea; 
+            border-radius: 50px; 
+            padding: 12px 28px; 
+            display: flex; 
+            align-items: center; 
+            gap: 48px; 
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03); 
+            z-index: 10; 
+        }
+        
+        .nav-logo { 
+            font-weight: 700; 
+            font-size: 16px; 
+            color: #111; 
+            cursor: pointer; 
+            letter-spacing: -0.5px; 
+        }
+        
+        .nav-links { 
+            list-style: none; 
+            display: flex; 
+            gap: 28px; 
+        }
+        
+        .nav-links li a { 
+            text-decoration: none; 
+            color: #999; 
+            font-size: 13px; 
+            font-weight: 500; 
+            transition: color 0.2s ease; 
+        }
+        
+        .nav-links li a:hover { 
+            color: #111; 
+        }
+
+        .hero-content { 
+            text-align: center; 
+            margin-top: 10vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            z-index: 10; 
+            padding: 0 20px; 
+        }
+        
+        .badge { 
+            display: inline-block; 
+            padding: 6px 16px; 
+            border: 1px solid #eaeaea; 
+            border-radius: 50px; 
+            font-size: 11px; 
+            font-weight: 600; 
+            color: #555; 
+            background: #ffffff; 
+            margin-bottom: 24px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+        }
+        
+        .hero-title { 
+            font-size: 56px; 
+            font-weight: 700; 
+            color: #000; 
+            margin-bottom: 16px; 
+            letter-spacing: -1.5px; 
+            line-height: 1.1; 
+        }
+        
+        .title-italic { 
+            font-style: italic; 
+            font-weight: 400; 
+            font-size: 48px; 
+            color: #333; 
+            letter-spacing: -1px; 
+        }
+        
+        .hero-subtitle { 
+            font-size: 15px; 
+            color: #222222; /* Darker carbon charcoal for clean legibility */
+            max-width: 540px; 
+            line-height: 1.7; /* Open line height for better layout feel */
+            margin-top: 16px; 
+            margin-bottom: 8px; 
+            text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8); /* Edge contrast backing */
+        }
+
+        /* ------------------------------------- */
+        /* PAGE LAYOUT CONTAINER                 */
+        /* ------------------------------------- */
+        .page-container {
+            width: 100%;
+            max-width: 940px;
+            margin: -80px auto 100px auto; /* Relaxes overlap to prevent card squeezing text */
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* ------------------------------------- */
+        /* FLAT MINIMALIST FORM WRAPPER          */
+        /* ------------------------------------- */
+        .quote-form-wrapper {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.05);
+            padding: 56px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-content { 
+            position: relative; 
+            z-index: 10; 
+            transition: opacity 0.4s ease, transform 0.4s ease; 
+        }
+        
+        .form-content.hide { 
+            opacity: 0; 
+            transform: scale(0.95); 
+            pointer-events: none; 
+            position: absolute; 
+            visibility: hidden; 
+        }
+
+        /* ------------------------------------- */
+        /* MODERN TEXT INPUT FIELDS              */
+        /* ------------------------------------- */
+        .input-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 32px 24px; 
+            margin-bottom: 48px; 
+        }
+        
+        .input-group { 
+            position: relative; 
+            width: 100%; 
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: #111111;
+            padding: 24px 20px 10px 20px;
+            appearance: none; 
+            -webkit-appearance: none;
+            transition: all 0.2s ease;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #111111;
+            box-shadow: 0 0 0 1px #111111;
+        }
+        
+        /* Floating Labels */
+        .input-group label {
+            position: absolute; 
+            left: 20px; 
+            top: 18px;
+            font-size: 15px; 
+            color: #888888; 
+            font-weight: 400;
+            pointer-events: none; 
+            transform-origin: left top;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label,
+        .input-group select:focus ~ label, .input-group select:valid ~ label {
+            transform: translateY(-8px) scale(0.75);
+            font-weight: 600; 
+            color: #111111;
+        }
+
+        .select-wrapper::before {
+            content: '▼'; 
+            font-size: 8px; 
+            color: #999; 
+            position: absolute; 
+            right: 20px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            pointer-events: none; 
+            transition: transform 0.3s ease; 
+            z-index: 3;
+        }
+        .select-wrapper:focus-within::before { 
+            transform: translateY(-50%) rotate(180deg); 
+            color: #111111; 
+        }
+        
+        .input-group select option { 
+            background: #ffffff; 
+            color: #111111; 
+            font-size: 15px; 
+        }
+
+        /* ------------------------------------- */
+        /* MINIMALIST BUDGET SLIDER              */
+        /* ------------------------------------- */
+        .budget-section { 
+            margin-bottom: 48px; 
+        }
+        
+        .budget-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 24px; 
+        }
+        
+        .budget-label { 
+            font-size: 11px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            color: #888888; 
+        }
+        
+        /* Flat Currency Switcher */
+        .currency-switch { 
+            display: flex; 
+            background: #f5f5f5; 
+            border-radius: 50px; 
+            padding: 4px; 
+            position: relative;
+        }
+        
+        .currency-btn { 
+            background: transparent; 
+            border: none; 
+            color: #666666; 
+            font-weight: 600; 
+            font-size: 12px; 
+            padding: 6px 16px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            position: relative; 
+            z-index: 2; 
+        }
+        
+        .currency-btn.active { 
+            color: #ffffff; 
+        }
+        
+        .currency-slider-bg { 
+            position: absolute; 
+            top: 4px; 
+            left: 4px; 
+            height: calc(100% - 8px); 
+            width: calc(50% - 4px); 
+            background: #111111; 
+            border-radius: 50px; 
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            z-index: 1; 
+        }
+        
+        .currency-switch[data-active="USD"] .currency-slider-bg { 
+            transform: translateX(100%); 
+        }
+
+        .budget-display { 
+            font-size: 48px; 
+            font-weight: 700; 
+            letter-spacing: -1.5px; 
+            color: #111111; 
+            margin-bottom: 32px; 
+            display: block; 
+            font-variant-numeric: tabular-nums; 
+        }
+        
+        /* Solid Flat Range Slider */
+        .budget-slider { 
+            -webkit-appearance: none; 
+            width: 100%; 
+            height: 6px; 
+            background: #eaeaea; 
+            border-radius: 12px; 
+            outline: none; 
+            position: relative; 
+            cursor: pointer; 
+        }
+        
+        .budget-slider::before {
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            height: 100%; 
+            width: var(--slider-fill, 50%); 
+            background: #111111; 
+            border-radius: 10px; 
+            pointer-events: none;
+        }
+        
+        .budget-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; 
+            appearance: none; 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 50%; 
+            background: #ffffff; 
+            border: 2px solid #111111; 
+            cursor: pointer; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); 
+            position: relative; 
+            z-index: 2;
+        }
+        
+        .budget-slider::-webkit-slider-thumb:hover { 
+            transform: scale(1.15); 
+        }
+
+        /* ------------------------------------- */
+        /* SERVICE PILLS                         */
+        /* ------------------------------------- */
+        .services-section { 
+            margin-bottom: 48px; 
+        }
+        
+        .services-label { 
+            font-size: 11px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            color: #888888; 
+            margin-bottom: 24px; 
+            display: block; 
+        }
+        
+        .services-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 12px; 
+        }
+        
+        .service-pill {
+            padding: 12px 24px; 
+            background: #ffffff; 
+            border: 1px solid #eaeaea; 
+            border-radius: 50px; 
+            font-size: 13px; 
+            font-weight: 600; 
+            color: #555; 
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            user-select: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        
+        .service-pill:hover {
+            border-color: #999999;
+            color: #111111;
+        }
+        
+        .service-pill.active { 
+            background: #111111;
+            border-color: #111111;
+            color: #ffffff;
+        }
+        
+        .check-dot { 
+            width: 16px; 
+            height: 16px; 
+            border-radius: 50%; 
+            border: 1px solid #cccccc; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.2s ease; 
+        }
+        
+        .service-pill.active .check-dot { 
+            border-color: #ffffff; 
+            background: #ffffff; 
+        }
+        
+        .check-dot svg { 
+            width: 9px; 
+            height: 9px; 
+            color: #111111; 
+            stroke-dasharray: 20; 
+            stroke-dashoffset: 20; 
+            transition: stroke-dashoffset 0.3s ease; 
+        }
+        
+        .service-pill.active .check-dot svg { 
+            stroke-dashoffset: 0; 
+        }
+
+        /* ------------------------------------- */
+        /* SLEEK HIGHER-CONTRAST SUBMIT BUTTON   */
+        /* ------------------------------------- */
+        .form-actions { 
+            display: flex; 
+            justify-content: flex-end; 
+            padding-top: 32px; 
+            border-top: 1px solid #eaeaea; 
+        }
+        
+        .btn-submit {
+            background: #1e1e1e; 
+            color: #ffffff; 
+            padding: 0 40px; 
+            height: 56px; 
+            border-radius: 30px; 
+            font-size: 13px; 
+            font-weight: 600; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px; 
+            border: 1px solid #1e1e1e; 
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            position: relative; 
+            overflow: hidden; 
+            font-family: inherit; 
+        }
+        
+        .btn-submit .btn-text { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            transition: opacity 0.3s ease; 
+        }
+        
+        .btn-submit:hover:not(.is-loading) {
+            background: #333333;
+            border-color: #333333;
+        }
+        
+        .btn-submit:hover:not(.is-loading) .btn-text { 
+            gap: 14px; 
+        }
+        
+        /* Loading Circle State */
+        .btn-submit.is-loading { 
+            width: 56px; 
+            padding: 0; 
+            color: transparent; 
+            pointer-events: none; 
+            border-radius: 50%; 
+            background: #1e1e1e;
+            border-color: #1e1e1e;
+        }
+        
+        .btn-submit.is-loading .btn-text { 
+            opacity: 0; 
+            position: absolute; 
+        }
+        
+        .loader-ring {
+            width: 20px; 
+            height: 20px; 
+            border: 2px solid rgba(255,255,255,0.2); 
+            border-top-color: #ffffff; 
+            border-radius: 50%; 
+            animation: spin 0.8s linear infinite; 
+            position: absolute; 
+            opacity: 0; 
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn-submit.is-loading .loader-ring { 
+            opacity: 1; 
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ------------------------------------- */
+        /* CINEMATIC SUCCESS STATE               */
+        /* ------------------------------------- */
+        .quote-form-wrapper.success-morph {
+            max-width: 440px;
+            height: 440px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 50%;
+            border-color: #eaeaea;
+        }
+
+        .success-state {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            opacity: 0; 
+            pointer-events: none; 
+            transition: opacity 0.6s ease 0.4s; 
+            z-index: 20; 
+            padding: 40px;
+        }
+        
+        .success-state.show { 
+            opacity: 1; 
+            pointer-events: all; 
+        }
+        
+        .success-icon-wrapper {
+            width: 64px; 
+            height: 64px; 
+            background: #f0fdf4; 
+            border: 1px solid #bbf7d0;
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-bottom: 24px; 
+            transform: scale(0); 
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s; 
+        }
+        
+        .success-state.show .success-icon-wrapper { 
+            transform: scale(1); 
+        }
+        
+        .success-icon-wrapper svg { 
+            width: 28px; 
+            height: 28px; 
+            color: #16a34a; 
+            stroke-dasharray: 50; 
+            stroke-dashoffset: 50; 
+        }
+        
+        .success-state.show .success-icon-wrapper svg { 
+            animation: drawCheck 0.6s ease forwards 0.9s; 
+        }
+
+        @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+        .success-title { 
+            font-size: 28px; 
+            font-weight: 700; 
+            letter-spacing: -1px; 
+            color: #111111; 
+            margin-bottom: 12px; 
+            transform: translateY(20px); 
+            opacity: 0; 
+            transition: all 0.6s ease 0.7s; 
+        }
+        
+        .success-desc { 
+            font-size: 14px; 
+            color: #666666; 
+            max-width: 300px; 
+            transform: translateY(20px); 
+            opacity: 0; 
+            transition: all 0.6s ease 0.8s; 
+            line-height: 1.6; 
+        }
+        
+        .success-state.show .success-title, .success-state.show .success-desc { 
+            transform: translateY(0); 
+            opacity: 1; 
+        }
+
+        /* ------------------------------------- */
+        /* ADDITIONAL SECTIONS (HOMEPAGE STYLES) */
+        /* ------------------------------------- */
+        .additional-info {
+            width: 100%;
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 120px;
+        }
+
+        .section-badge {
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            color: #888888; 
+            margin-bottom: 16px; 
+            display: block;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: #111111;
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        /* Clean Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 20px;
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .contact-card:hover { 
+            transform: translateY(-4px); 
+            border-color: #111111;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111111;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            background: #111111;
+            color: #ffffff;
+        }
+
+        .contact-icon svg { 
+            width: 20px; 
+            height: 20px; 
+        }
+        
+        .contact-title { 
+            font-weight: 600; 
+            color: #111111; 
+            font-size: 16px; 
+            letter-spacing: -0.3px;
+        }
+        
+        .contact-text { 
+            font-size: 14px; 
+            color: #666666; 
+            line-height: 1.5; 
+        }
+        
+        .contact-link { 
+            color: #111111; 
+            text-decoration: none; 
+            font-weight: 600; 
+        }
+        
+        .contact-link:hover { 
+            text-decoration: underline; 
+        }
+
+        /* Clean Social Icons */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            color: #111111;
+            border-color: #111111;
+            background: #f5f5f5;
+        }
+
+        /* ------------------------------------- */
+        /* BUTTERY SPLIT FAQ                     */
+        /* ------------------------------------- */
+        .faq-split-container { 
+            display: flex; 
+            gap: 80px; 
+            align-items: flex-start; 
+        }
+
+        .faq-left { 
+            flex: 1; 
+            position: sticky; 
+            top: 140px; 
+        }
+        
+        .faq-left h2 { 
+            font-size: 48px; 
+            font-weight: 600; 
+            letter-spacing: -1.5px; 
+            line-height: 1.1; 
+            color: #111; 
+            margin-bottom: 24px; 
+        }
+        
+        .faq-left p { 
+            font-size: 16px; 
+            color: #666; 
+            line-height: 1.6; 
+            max-width: 400px; 
+        }
+        
+        .faq-right { 
+            flex: 1.5; 
+            display: flex; 
+            flex-direction: column; 
+            width: 100%;
+        }
+        
+        .faq-item { 
+            border-bottom: 1px solid #eaeaea; 
+            position: relative; 
+        }
+        
+        .faq-checkbox { 
+            position: absolute; 
+            opacity: 0; 
+            z-index: -1; 
+        }
+        
+        .faq-label { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 32px 0; 
+            cursor: pointer; 
+            font-size: 22px; 
+            font-weight: 500; 
+            color: #111; 
+            letter-spacing: -0.5px; 
+            transition: color 0.3s ease; 
+        }
+        
+        .faq-label:hover { 
+            color: #555; 
+        }
+        
+        .faq-icon { 
+            position: relative; 
+            width: 24px; 
+            height: 24px; 
+            flex-shrink: 0; 
+        }
+        
+        .faq-icon::before, .faq-icon::after { 
+            content: ''; 
+            position: absolute; 
+            background-color: #111; 
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; 
+        }
+        
+        .faq-icon::before { 
+            top: 11px; 
+            left: 0; 
+            width: 24px; 
+            height: 2px; 
+        }
+        
+        .faq-icon::after { 
+            top: 0; 
+            left: 11px; 
+            width: 2px; 
+            height: 24px; 
+        }
+        
+        .faq-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        
+        .faq-content p { 
+            padding-bottom: 32px; 
+            font-size: 16px; 
+            color: #666; 
+            line-height: 1.6; 
+            max-width: 90%; 
+            margin: 0; 
+            transform: translateY(-10px); 
+            opacity: 0; 
+            transition: transform 0.4s ease, opacity 0.4s ease; 
+        }
+        
+        .faq-checkbox:checked ~ .faq-label { 
+            color: #000; 
+            font-weight: 600; 
+        }
+        
+        .faq-checkbox:checked ~ .faq-label .faq-icon::after { 
+            transform: rotate(90deg); 
+        } 
+        
+        .faq-checkbox:checked ~ .faq-label .faq-icon::before { 
+            transform: rotate(180deg); 
+        }
+        
+        .faq-checkbox:checked ~ .faq-content { 
+            max-height: 500px; 
+        } 
+        
+        .faq-checkbox:checked ~ .faq-content p { 
+            transform: translateY(0); 
+            opacity: 1; 
+            transition-delay: 0.1s; 
+        }
+
+        /* ------------------------------------- */
+        /* CINEMATIC REVEAL FOOTER               */
+        /* ------------------------------------- */
+        .site-footer {
+            background-color: #000000;
+            color: #ffffff;
+            position: relative;
+            margin-top: 120px;
+        }
+
+        .footer-visual-spacer {
+            width: 100%;
+            height: 45vh; 
+            background-image: url('https://res.cloudinary.com/djxcfeqsb/image/upload/v1784971059/Mountain_valley_with_dirt_path_202607251445_hm3xot.jpg');
+            background-size: cover;
+            background-position: center center;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px 60px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 80px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 80px;
+        }
+
+        .footer-huge-text {
+            font-size: clamp(48px, 6vw, 96px);
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            color: #ffffff;
+        }
+
+        .footer-huge-text .text-italic {
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-giant-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: #ffffff;
+            color: #000000;
+            padding: 24px 48px;
+            border-radius: 100px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .footer-giant-btn:hover {
+            transform: translateY(-4px);
+            background: #f0f0f0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .brand-col .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .brand-col p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-col a, .footer-col .address-text {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            line-height: 1.5;
+        }
+
+        .footer-col a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 32px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-legal a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: #ffffff;
+        }
+
+        /* ------------------------------------- */
+        /* RESPONSIVE DESIGN                     */
+        /* ------------------------------------- */
+        @media (max-width: 1024px) {
+            .contact-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .brand-col { grid-column: 1 / 3; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 16px; padding: 16px 24px; border-radius: 20px; margin-top: 16px; }
+            .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            
+            .hero-section {
+                min-height: 70vh;
+                background-position: center top; 
+            }
+            .hero-content { margin-top: 4vh; }
+            .hero-title { font-size: 40px; }
+            .title-italic { font-size: 32px; }
+
+            .page-container {
+                margin-top: -60px; /* Reduces overlap to sit comfortably on narrower mobile viewports */
+            }
+
+            .quote-form-wrapper { padding: 40px 24px; border-radius: 24px; }
+            .input-grid { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+            .budget-section { margin-bottom: 40px; }
+            .budget-display { font-size: 36px; }
+            
+            .btn-submit { width: 100%; justify-content: center; }
+            .btn-submit.is-loading { width: 56px; margin: 0 auto; }
+            
+            .quote-form-wrapper.success-morph { height: 440px; border-radius: 24px; }
+            .additional-info { margin-top: 80px; gap: 80px; }
+            .section-title { font-size: 32px; margin-bottom: 40px; }
+            
+            .contact-grid { grid-template-columns: 1fr; }
+            
+            .faq-split-container { flex-direction: column; gap: 40px; }
+            .faq-left { position: relative; top: 0; }
+            .faq-left h2 { font-size: 36px; }
+            .faq-label { font-size: 18px; padding: 24px 0; }
+
+            .footer-visual-spacer { height: 40vh; }
+            .footer-top { flex-direction: column; align-items: flex-start; gap: 40px; padding-bottom: 40px; margin-bottom: 40px; }
+            .footer-giant-btn { width: 100%; justify-content: center; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 40px; }
+            .brand-col { grid-column: auto; }
+            .footer-bottom { flex-direction: column; gap: 24px; text-align: center; }
+            .footer-content { padding: 0 24px 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <nav class="navbar">
+            <div class="nav-logo">Turtles Web</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Case Studies</a></li>
+                <li><a href="#">Insights</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <span class="badge">Scale Your Brand</span>
+            <h1 class="hero-title">Start a project. <br><span class="title-italic">Let's outrank Rabbits</span></h1>
+            <p class="hero-subtitle">Tell us about your brand goals. We map out precise strategies built around high-impact execution to scale your digital presence.</p>
+        </div>
+    </section>
+
+    <!-- MAIN FORM BLOCK -->
+    <main class="page-container">
+        
+        <div class="quote-form-wrapper fade-in-up delay-1" id="quote-container">
+            
+            <!-- CINEMATIC SUCCESS OVERLAY -->
+            <div class="success-state" id="success-state">
+                <div class="success-icon-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2 class="success-title">Received.</h2>
+                <p class="success-desc">We've securely received your details. Our team will review your requirements shortly.</p>
+            </div>
+
+            <!-- FORM CONTENT -->
+            <div class="form-content" id="form-content">
+                <form id="quote-form" onsubmit="submitForm(event)">
+                    
+                    <!-- 1. Contact Details -->
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <input type="text" id="fname" placeholder=" " required autocomplete="off">
+                            <label for="fname">Full Name</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder=" " required autocomplete="off">
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="mobile" placeholder=" " required autocomplete="off">
+                            <label for="mobile">Mobile Number</label>
+                        </div>
+                        <div class="input-group select-wrapper">
+                            <select id="country" required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="India">India</option>
+                                <option value="USA">United States</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Canada">Canada</option>
+                                <option value="UAE">United Arab Emirates</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <label for="country">Country</label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Budget Slider -->
+                    <div class="budget-section">
+                        <div class="budget-header">
+                            <span class="budget-label">Estimated Budget</span>
+                            <div class="currency-switch" id="currency-switch" data-active="INR">
+                                <div class="currency-slider-bg"></div>
+                                <button type="button" class="currency-btn active" onclick="setCurrency('INR')">INR (₹)</button>
+                                <button type="button" class="currency-btn" onclick="setCurrency('USD')">USD ($)</button>
+                            </div>
+                        </div>
+                        
+                        <span class="budget-display" id="budget-value">₹ 50,000</span>
+                        
+                        <!-- Track fill handles dynamically via --slider-fill -->
+                        <input type="range" class="budget-slider" id="budget-slider" min="0" max="100" step="0.1" value="38" oninput="updateBudget()">
+                    </div>
+
+                    <!-- 3. Service Selection -->
+                    <div class="services-section">
+                        <span class="services-label">What do you need? (Select all that apply)</span>
+                        <div class="services-grid">
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Consultancy
+                            </div>
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Branding & Strategy
+                            </div>
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Website Dev
+                            </div>
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> SEO & AEO
+                            </div>
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Local Marketing
+                            </div>
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Viral Marketing
+                            </div>
+                            <div class="service-pill" onclick="toggleService(this)">
+                                <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div> Influencer Collabs
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Action -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <div class="btn-text">
+                                Submit Request 
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </div>
+                            <div class="loader-ring"></div>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- INTEGRATED HOMEPAGE GRID BLOCKS -->
+        <div class="additional-info fade-in-up delay-2">
+            
+            <!-- Contact Grid Details -->
+            <div class="contact-section">
+                <span class="section-badge">Get in Touch</span>
+                <h2 class="section-title">Direct Channels</h2>
+                <div class="contact-grid">
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <!-- Phone Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <h3 class="contact-title">Phone & WhatsApp</h3>
+                        <p class="contact-text"><a href="tel:+919978672790" class="contact-link">+91 9978672790</a></p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <!-- Email Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <h3 class="contact-title">Email Us</h3>
+                        <p class="contact-text"><a href="mailto:hello@turtlesweb.com" class="contact-link">hello@turtlesweb.com</a></p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <!-- Location Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <h3 class="contact-title">Headquarters</h3>
+                        <p class="contact-text">004/22, D-Avenue, Global City,<br>Virar West, Mumbai MMR 401303</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <!-- Network Icon -->
+                            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        </div>
+                        <h3 class="contact-title">Social Profiles</h3>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/theturtlesweb" target="_blank" class="social-btn" title="Instagram">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            </a>
+                            <a href="https://www.threads.com/@theturtlesweb" target="_blank" class="social-btn" title="Threads">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/company/turtles-web/" target="_blank" class="social-btn" title="LinkedIn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- FAQ Section: Split Column Accordion Layout (Matches Homepage Aesthetic) -->
+            <div class="faq-split-container">
+                <div class="faq-left">
+                    <h2>Frequently <br>Asked Questions</h2>
+                    <p>Everything you need to know about our custom agency model, pricing approaches, and project timelines.</p>
+                </div>
+                <div class="faq-right">
+                    
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq1" class="faq-checkbox">
+                        <label for="faq1" class="faq-label">Do you have a fixed pricing model?<div class="faq-icon"></div></label>
+                        <div class="faq-content">
+                            <p>No, we don't believe in fixed pricing. As every project is highly unique, our services and pricing are purely tailored to the budget and goals of the customer to ensure the highest possible value.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq2" class="faq-checkbox">
+                        <label for="faq2" class="faq-label">What kind of ROI can I expect?<div class="faq-icon"></div></label>
+                        <div class="faq-content">
+                            <p>We are highly committed to delivering 100% ROI. We structure our digital strategies and campaigns with a laser focus to maximize the growth of your business above everything else.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq3" class="faq-checkbox">
+                        <label for="faq3" class="faq-label">Who will actually be working on my project?<div class="faq-icon"></div></label>
+                        <div class="faq-content">
+                            <p>We exclusively partner with and hire dedicated freelancers who are highly specialized in their respective fields. This ensures you are always getting top-tier expert execution for every individual facet of your project.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq4" class="faq-checkbox">
+                        <label for="faq4" class="faq-label">What services does Turtles Web specialize in?<div class="faq-icon"></div></label>
+                        <div class="faq-content">
+                            <p>Turtles Web is a premium web agency. We specialize in SEO & AEO, Website Development, Branding & Marketing, AI Automation, Custom CRM Building, and Custom App or Code Building. We outrank Rabbits!</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- CINEMATIC REVEAL FOOTER -->
+    <footer class="site-footer">
+        
+        <!-- Mountain visual spacer fading to solid black -->
+        <div class="footer-visual-spacer"></div>
+
+        <div class="footer-content">
+            
+            <div class="footer-top">
+                <h2 class="footer-huge-text">Ready to outrank <br> <span class="text-italic">rabbits?</span></h2>
+                <a href="#" class="footer-giant-btn">
+                    Start a project 
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+
+            <div class="footer-grid">
+                
+                <div class="brand-col">
+                    <h3 class="footer-logo">Turtles Web</h3>
+                    <p>We focus on the 20% of effort that drives 80% of your digital growth.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@turtlesweb.com">hello@turtlesweb.com</a></li>
+                        <li><a href="tel:+919978672790">+91 9978672790</a></li>
+                        <li><span class="address-text">004/22, D-Avenue, Global City,<br>Virar West, Mumbai MMR 401303</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/turtles-web/">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/theturtlesweb">Instagram</a></li>
+                        <li><a href="https://www.threads.com/@theturtlesweb">Threads</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Turtles Web. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE FORM & SLIDER SCRIPTS -->
+    <script>
+        // --- BUDGET SLIDER LOGIC ---
+        let currentCurrency = 'INR';
+        const slider = document.getElementById('budget-slider');
+        const budgetDisplay = document.getElementById('budget-value');
+        const currencySwitch = document.getElementById('currency-switch');
+        
+        function setCurrency(currency) {
+            currentCurrency = currency;
+            currencySwitch.setAttribute('data-active', currency);
+            
+            document.querySelectorAll('.currency-btn').forEach(btn => {
+                if(btn.innerText.includes(currency)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            updateBudget();
+        }
+
+        function calculateBudget(val, currency) {
+            let rawVal = 0;
+            let step = 1;
+            let prefix = currency === 'INR' ? '₹' : '$';
+            
+            if (currency === 'INR') {
+                if (val <= 25) {
+                    let p = val / 25;
+                    rawVal = 5000 + p * (25000 - 5000);
+                    step = 1000;
+                } else if (val <= 50) {
+                    let p = (val - 25) / 25;
+                    rawVal = 25000 + p * (80000 - 25000);
+                    step = 5000;
+                } else if (val <= 75) {
+                    let p = (val - 50) / 25;
+                    rawVal = 80000 + p * (200000 - 80000);
+                    step = 10000;
+                } else {
+                    let p = (val - 75) / 25;
+                    rawVal = 200000 + p * (500000 - 200000);
+                    step = 25000;
+                }
+            } else {
+                if (val <= 25) {
+                    let p = val / 25;
+                    rawVal = 100 + p * (300 - 100);
+                    step = 10;
+                } else if (val <= 50) {
+                    let p = (val - 25) / 25;
+                    rawVal = 300 + p * (1000 - 300);
+                    step = 50;
+                } else if (val <= 75) {
+                    let p = (val - 50) / 25;
+                    rawVal = 1000 + p * (2500 - 1000);
+                    step = 100;
+                } else {
+                    let p = (val - 75) / 25;
+                    rawVal = 2500 + p * (6000 - 2500);
+                    step = 250;
+                }
+            }
+
+            let roundedVal = Math.round(rawVal / step) * step;
+            let formatter = new Intl.NumberFormat(currency === 'INR' ? 'en-IN' : 'en-US');
+            let displayStr = `${prefix} ${formatter.format(roundedVal)}`;
+            
+            if (val == 100) displayStr += '+';
+
+            return displayStr;
+        }
+
+        function updateBudget() {
+            const val = parseFloat(slider.value);
+            budgetDisplay.innerText = calculateBudget(val, currentCurrency);
+            slider.style.setProperty('--slider-fill', `${val}%`);
+        }
+        
+        slider.addEventListener('input', updateBudget);
+        updateBudget(); // Initialize settings
+
+        // --- SERVICE PILLS TOGGLE ---
+        function toggleService(element) {
+            element.classList.toggle('active');
+        }
+
+        // --- CINEMATIC FORM SUBMISSION ---
+        function submitForm(event) {
+            event.preventDefault(); 
+            
+            const btn = document.getElementById('submit-btn');
+            const formContent = document.getElementById('form-content');
+            const formContainer = document.getElementById('quote-container');
+            const successOverlay = document.getElementById('success-state');
+            const title = document.querySelector('.hero-title');
+
+            // 1. Enter Loading State
+            btn.classList.add('is-loading');
+
+            // 2. Perform morph after brief mock validation delay
+            setTimeout(() => {
+                title.style.transition = "opacity 0.4s ease";
+                title.style.opacity = "0";
+
+                formContent.classList.add('hide');
+                formContainer.classList.add('success-morph');
+                successOverlay.classList.add('show');
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

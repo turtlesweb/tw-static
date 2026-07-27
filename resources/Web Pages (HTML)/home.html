@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turtles Web | We outrank Rabbits</title>
+    <style>
+        /* Import clean sans-serif font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ------------------------------------- */
+        /* HERO SECTION STYLES                   */
+        /* ------------------------------------- */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: 
+                linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0) 45%, rgba(255,255,255,0) 75%, rgba(255,255,255,1) 100%),
+                url('https://res.cloudinary.com/djxcfeqsb/image/upload/v1784916799/Valley_with_dirt_path_2K_202607242106_wd1l5a.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+
+        .navbar { margin-top: 32px; background: #ffffff; border: 1px solid #eaeaea; border-radius: 50px; padding: 12px 28px; display: flex; align-items: center; gap: 48px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03); z-index: 10; }
+        .nav-logo { font-weight: 700; font-size: 16px; color: #111; cursor: pointer; letter-spacing: -0.5px; }
+        .nav-links { list-style: none; display: flex; gap: 28px; }
+        .nav-links li a { text-decoration: none; color: #999; font-size: 13px; font-weight: 500; transition: color 0.2s ease; }
+        .nav-links li a:hover { color: #111; }
+
+        .hero-content { text-align: center; margin-top: 10vh; display: flex; flex-direction: column; align-items: center; z-index: 10; padding: 0 20px; }
+        .badge { display: inline-block; padding: 6px 16px; border: 1px solid #eaeaea; border-radius: 50px; font-size: 11px; font-weight: 600; color: #555; background: #ffffff; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); text-transform: uppercase; letter-spacing: 0.5px; }
+        .hero-title { font-size: 56px; font-weight: 700; color: #000; margin-bottom: 16px; letter-spacing: -1.5px; line-height: 1.1; }
+        .title-italic { font-style: italic; font-weight: 400; font-size: 48px; color: #333; letter-spacing: -1px; }
+        .hero-subtitle { font-size: 15px; color: #666; max-width: 540px; line-height: 1.6; margin-bottom: 32px; margin-top: 8px; }
+        
+        .button-group { display: flex; gap: 12px; }
+        .btn { padding: 12px 28px; border-radius: 50px; text-decoration: none; font-size: 13px; font-weight: 500; transition: all 0.2s ease; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-primary { background: #1e1e1e; color: #ffffff; border: 1px solid #1e1e1e; }
+        .btn-primary:hover { background: #333; border-color: #333; }
+        .btn-secondary { background: #ffffff; color: #555; border: 1px solid #e0e0e0; }
+        .btn-secondary:hover { border-color: #c0c0c0; color: #111; }
+
+
+        /* ------------------------------------- */
+        /* SERVICES SECTION STYLES               */
+        /* ------------------------------------- */
+        .services-section { padding: 40px 40px 100px 40px; max-width: 1280px; margin: 0 auto; }
+        .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 24px; }
+        .services-header-text { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
+        .services-title { font-size: 32px; font-weight: 600; color: #111; letter-spacing: -0.5px; line-height: 1; }
+        .services-subtitle { font-size: 15px; color: #666; line-height: 1.6; }
+        .services-nav { display: flex; gap: 12px; padding-bottom: 4px; }
+        
+        .nav-btn { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; background: #ffffff; border: 1px solid #dcdcdc; color: #111; }
+        .nav-btn:hover { border-color: #111; background: #111; color: #fff; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .service-card { display: flex; flex-direction: column; text-align: left; }
+        .service-img-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; margin-bottom: 24px; background-color: #f5f5f5; box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .service-img-wrapper:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05); }
+        .service-img-wrapper::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 40%; background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%); z-index: 1; }
+        .service-img-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .service-number { position: absolute; top: 16px; left: 16px; color: #ffffff; font-size: 15px; font-weight: 600; z-index: 2; }
+        
+        .service-info { padding: 0 8px; }
+        .service-name { font-size: 18px; font-weight: 600; color: #111; margin-bottom: 8px; letter-spacing: -0.2px; }
+        .service-desc { font-size: 13px; color: #777; line-height: 1.5; }
+
+
+        /* ------------------------------------- */
+        /* EDITORIAL ACCORDION (WHY CHOOSE US)   */
+        /* ------------------------------------- */
+        .editorial-section { padding: 60px 40px 100px 40px; max-width: 1280px; margin: 0 auto; }
+        .ed-header { margin-bottom: 100px; max-width: 800px; }
+        .ed-badge { text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 700; color: #888; margin-bottom: 24px; display: block; }
+        .ed-main-title { font-size: 56px; font-weight: 600; letter-spacing: -2px; line-height: 1.1; color: #111; }
+        
+        .editorial-list { display: flex; flex-direction: column; }
+        .ed-item { border-top: 1px solid #eaeaea; padding: 48px 0; cursor: pointer; position: relative; overflow: hidden; }
+        .ed-item:last-child { border-bottom: 1px solid #eaeaea; }
+        .ed-top { display: flex; align-items: center; justify-content: space-between; }
+        .ed-left { display: flex; align-items: center; gap: 48px; }
+        .ed-num { font-size: 16px; font-weight: 500; color: #999; width: 30px; transition: color 0.4s ease; }
+        .ed-title { font-size: 64px; font-weight: 600; letter-spacing: -2.5px; color: #111; margin: 0; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease; transform-origin: left center; }
+        
+        .ed-arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #eaeaea; display: flex; align-items: center; justify-content: center; color: #111; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .editorial-list:hover .ed-item:not(:hover) .ed-title { color: #e0e0e0; transform: translateX(0); }
+        .editorial-list:hover .ed-item:not(:hover) .ed-num { color: #f0f0f0; }
+        .editorial-list:hover .ed-item:not(:hover) .ed-arrow { opacity: 0.2; }
+        
+        .ed-item:hover .ed-title { transform: translateX(32px); color: #000; }
+        .ed-item:hover .ed-num { color: #000; }
+        .ed-item:hover .ed-arrow { background: #111; border-color: #111; color: #fff; transform: rotate(-45deg); }
+        
+        .ed-content-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease 0.1s, padding 0.5s ease; }
+        .ed-item:hover .ed-content-wrapper { max-height: 600px; opacity: 1; padding-top: 48px; }
+        .ed-desc { font-size: 18px; line-height: 1.6; color: #555; max-width: 400px; margin: 0; transform: translateY(20px); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s; }
+        .ed-item:hover .ed-desc { transform: translateY(0); }
+        
+        .ed-img-mask { width: 100%; height: 350px; border-radius: 20px; overflow: hidden; transform: scale(0.95); transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ed-item:hover .ed-img-mask { transform: scale(1); }
+        .ed-img-mask img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ed-item:hover .ed-img-mask img { transform: scale(1); }
+
+
+        /* ------------------------------------- */
+        /* STICKY SPLIT INDUSTRIES               */
+        /* ------------------------------------- */
+        .industry-section { padding: 100px 40px 160px 40px; max-width: 1280px; margin: 0 auto; display: flex; gap: 80px; align-items: flex-start; }
+        .ind-left { flex: 1; position: sticky; top: 140px; padding-right: 20px; }
+        .ind-badge { text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 700; color: #888; margin-bottom: 24px; display: block; }
+        .ind-main-title { font-size: 48px; font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: #111; margin-bottom: 24px; }
+        .ind-desc { font-size: 16px; color: #666; line-height: 1.6; max-width: 400px; }
+        
+        .ind-right { flex: 1.4; display: flex; flex-direction: column; gap: 80px; }
+        .ind-card { display: flex; flex-direction: column; gap: 24px; cursor: pointer; }
+        .ind-card-img { width: 100%; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; background: #f5f5f5; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1); }
+        .ind-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ind-card:hover .ind-card-img img { transform: scale(1.05); }
+        
+        .ind-card-content { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 8px; }
+        .ind-card-text { max-width: 80%; }
+        .ind-card-title { font-size: 24px; font-weight: 600; color: #111; letter-spacing: -0.5px; margin-bottom: 12px; }
+        .ind-card-desc { font-size: 15px; color: #666; line-height: 1.6; }
+        .ind-card-arrow { width: 40px; height: 40px; border-radius: 50%; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #111; transition: all 0.4s ease; }
+        .ind-card:hover .ind-card-arrow { background: #111; color: #fff; transform: rotate(-45deg); }
+
+
+        /* ------------------------------------- */
+        /* PROJECTS CARDS (Offset Grid)          */
+        /* ------------------------------------- */
+        .projects-section { padding: 60px 40px 100px 40px; max-width: 1280px; margin: 0 auto; }
+        .section-heading-wrapper { margin-bottom: 64px; }
+        .section-badge { text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 700; color: #888; margin-bottom: 16px; display: block; }
+        .section-title { font-size: 40px; font-weight: 600; letter-spacing: -1px; color: #111; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 60px 40px; }
+        .project-card:nth-child(even) { margin-top: 100px; }
+        .project-card { display: flex; flex-direction: column; cursor: pointer; }
+        
+        .project-img-wrapper { width: 100%; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; margin-bottom: 24px; background: #f5f5f5; }
+        .project-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .project-card:hover .project-img-wrapper img { transform: scale(1.05); }
+
+        .project-meta { font-size: 12px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .project-title { font-size: 28px; font-weight: 600; color: #111; letter-spacing: -0.5px; margin-bottom: 16px; }
+        .project-desc { font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 24px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        .project-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #111; text-decoration: none; transition: gap 0.3s ease; }
+        .project-card:hover .project-link { gap: 16px; } 
+        .project-link svg { transition: transform 0.3s ease; }
+        .project-card:hover .project-link svg { transform: translateX(4px); }
+
+
+        /* ------------------------------------- */
+        /* BLOGS CARDS (3-Column Grid)           */
+        /* ------------------------------------- */
+        .blogs-section { padding: 80px 40px 100px 40px; max-width: 1280px; margin: 0 auto; }
+        .blogs-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+        .blogs-header .btn { margin-bottom: 8px; } 
+        .blogs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .blog-card { display: flex; flex-direction: column; cursor: pointer; }
+        .blog-img-wrapper { width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; margin-bottom: 20px; background: #f5f5f5; }
+        .blog-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .blog-card:hover .blog-img-wrapper img { transform: scale(1.05); }
+
+        .blog-meta-wrapper { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .blog-tag { background: #f0f0f0; padding: 4px 10px; border-radius: 50px; font-size: 11px; font-weight: 600; color: #111; }
+        .blog-date { font-size: 12px; color: #888; font-weight: 500; }
+        .blog-title { font-size: 20px; font-weight: 600; color: #111; line-height: 1.4; letter-spacing: -0.3px; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; background-image: linear-gradient(#111, #111); background-position: 0% 100%; background-repeat: no-repeat; background-size: 0% 1px; transition: background-size 0.4s ease; }
+        .blog-card:hover .blog-title { background-size: 100% 1px; }
+        .blog-desc { font-size: 14px; color: #666; line-height: 1.6; }
+
+
+        /* ------------------------------------- */
+        /* WOW EFFECT: KINETIC TESTIMONIALS      */
+        /* ------------------------------------- */
+        .testimonials-section {
+            background-color: #050505;
+            padding: 160px 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .marquee-bg { position: absolute; top: 50%; left: 0; transform: translateY(-50%); white-space: nowrap; font-size: 280px; font-weight: 800; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.04); z-index: 0; pointer-events: none; animation: marqueeScroll 60s linear infinite; font-family: 'Inter', sans-serif; }
+        @keyframes marqueeScroll { 0% { transform: translate(0, -50%); } 100% { transform: translate(-50%, -50%); } }
+
+        .testi-header { max-width: 1280px; width: 100%; margin: 0 auto 60px auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 2; }
+        .testi-section-title { font-size: 48px; font-weight: 600; color: #ffffff; letter-spacing: -1.5px; }
+        .testi-drag-hint { display: flex; align-items: center; gap: 12px; color: #888; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .testi-drag-hint svg { animation: swipeHint 2s infinite ease-in-out; }
+        @keyframes swipeHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+
+        .testi-track { display: flex; gap: 40px; padding: 0 5vw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; position: relative; z-index: 2; }
+        .testi-track::-webkit-scrollbar { display: none; }
+        .testi-card { flex: 0 0 700px; background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 32px; padding: 80px 64px; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease; min-height: 480px; }
+        .testi-card:hover { transform: translateY(-8px); border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.04); }
+
+        .quote-icon { width: 48px; height: 48px; color: #333; margin-bottom: 40px; transition: color 0.4s ease; }
+        .testi-card:hover .quote-icon { color: #ffffff; }
+        .testi-text { font-size: 32px; font-weight: 400; line-height: 1.4; letter-spacing: -0.5px; color: #ffffff; margin-bottom: 60px; }
+        .testi-author { display: flex; align-items: center; gap: 24px; }
+        .author-line { width: 40px; height: 1px; background: #444; transition: width 0.4s ease, background 0.4s ease; }
+        .testi-card:hover .author-line { width: 80px; background: #ffffff; }
+        .author-name { font-size: 18px; font-weight: 600; color: #ffffff; margin-bottom: 4px; }
+        .author-role { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+
+
+        /* ------------------------------------- */
+        /* BUTTERY SPLIT FAQ                     */
+        /* ------------------------------------- */
+        .faq-section { padding: 140px 40px; max-width: 1280px; margin: 0 auto; display: flex; gap: 80px; align-items: flex-start; }
+        .faq-left { flex: 1; position: sticky; top: 140px; }
+        .faq-left h2 { font-size: 48px; font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: #111; margin-bottom: 24px; }
+        .faq-left p { font-size: 16px; color: #666; line-height: 1.6; max-width: 400px; }
+        .faq-right { flex: 1.5; display: flex; flex-direction: column; }
+        
+        .faq-item { border-bottom: 1px solid #eaeaea; position: relative; }
+        .faq-checkbox { position: absolute; opacity: 0; z-index: -1; }
+        .faq-label { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; cursor: pointer; font-size: 22px; font-weight: 500; color: #111; letter-spacing: -0.5px; transition: color 0.3s ease; }
+        .faq-label:hover { color: #555; }
+        .faq-icon { position: relative; width: 24px; height: 24px; flex-shrink: 0; }
+        .faq-icon::before, .faq-icon::after { content: ''; position: absolute; background-color: #111; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
+        .faq-icon::before { top: 11px; left: 0; width: 24px; height: 2px; }
+        .faq-icon::after { top: 0; left: 11px; width: 2px; height: 24px; }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-content p { padding-bottom: 32px; font-size: 16px; color: #666; line-height: 1.6; max-width: 90%; margin: 0; transform: translateY(-10px); opacity: 0; transition: transform 0.4s ease, opacity 0.4s ease; }
+        .faq-checkbox:checked ~ .faq-label { color: #000; font-weight: 600; }
+        .faq-checkbox:checked ~ .faq-label .faq-icon::after { transform: rotate(90deg); } 
+        .faq-checkbox:checked ~ .faq-label .faq-icon::before { transform: rotate(180deg); }
+        .faq-checkbox:checked ~ .faq-content { max-height: 500px; } 
+        .faq-checkbox:checked ~ .faq-content p { transform: translateY(0); opacity: 1; transition-delay: 0.1s; }
+
+
+        /* ------------------------------------- */
+        /* CINEMATIC REVEAL FOOTER               */
+        /* ------------------------------------- */
+        .site-footer {
+            background-color: #000000;
+            color: #ffffff;
+            position: relative;
+        }
+
+        /* 
+           This visual spacer shows the top half of the mountain image.
+           The mask-image fades the bottom perfectly into the solid #000000 background below,
+           guaranteeing that text NEVER overlaps the white fog on any screen size.
+        */
+        .footer-visual-spacer {
+            width: 100%;
+            height: 50vh; 
+            background-image: url('https://res.cloudinary.com/djxcfeqsb/image/upload/v1784971059/Mountain_valley_with_dirt_path_202607251445_hm3xot.jpg');
+            background-size: cover;
+            background-position: center center;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+        }
+
+        /* This content sits strictly in the black void */
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px 60px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 80px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 80px;
+        }
+
+        .footer-huge-text {
+            font-size: clamp(48px, 6vw, 96px);
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            color: #ffffff;
+        }
+
+        .footer-huge-text .text-italic {
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-giant-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: #ffffff;
+            color: #000000;
+            padding: 24px 48px;
+            border-radius: 100px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .footer-giant-btn:hover {
+            transform: translateY(-4px);
+            background: #f0f0f0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .brand-col .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .brand-col p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-col a, .footer-col .address-text {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            line-height: 1.5;
+        }
+
+        .footer-col a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 32px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-legal a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: #ffffff;
+        }
+
+
+        /* ------------------------------------- */
+        /* RESPONSIVE MEDIA QUERIES              */
+        /* ------------------------------------- */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+            .ed-title { font-size: 48px; }
+            .ed-content-wrapper { gap: 40px; }
+            .industry-section { gap: 40px; }
+            .ind-main-title { font-size: 40px; }
+            .project-card:nth-child(even) { margin-top: 60px; }
+            .blogs-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+            .testi-card { flex: 0 0 500px; padding: 60px 40px; min-height: 400px; }
+            .testi-text { font-size: 24px; }
+            .marquee-bg { font-size: 200px; }
+            .faq-section { gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .brand-col { grid-column: 1 / 3; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 16px; padding: 16px 24px; border-radius: 20px; margin-top: 16px; }
+            .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            .hero-content { margin-top: 6vh; }
+            .hero-title { font-size: 40px; }
+            .title-italic { font-size: 32px; }
+
+            /* Services Swiper */
+            .services-section { padding: 40px 0 80px 0; overflow: hidden; }
+            .services-header { padding: 0 24px; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
+            .services-title { font-size: 28px; }
+            .services-nav { display: none; }
+            .services-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 0 24px 40px 24px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+            .services-grid::-webkit-scrollbar { display: none; }
+            .service-card { flex: 0 0 80%; scroll-snap-align: start; }
+
+            /* Editorial Mobile */
+            .editorial-section { padding: 40px 24px 80px 24px; }
+            .ed-main-title { font-size: 36px; }
+            .ed-header { margin-bottom: 48px; }
+            .ed-left { gap: 16px; }
+            .ed-title { font-size: 32px; letter-spacing: -1px; }
+            .ed-arrow { display: none; }
+            .editorial-list:hover .ed-item:not(:hover) .ed-title { color: #111; }
+            .ed-item:hover .ed-title { transform: none; }
+            .ed-content-wrapper { max-height: 1000px; opacity: 1; grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+            .ed-desc { transform: none; font-size: 16px; }
+            .ed-img-mask { transform: none; height: 250px; }
+            .ed-img-mask img { transform: none; }
+
+            /* Industries Mobile */
+            .industry-section { flex-direction: column; padding: 40px 24px 80px 24px; gap: 48px; }
+            .ind-left { position: relative; top: 0; padding-right: 0; }
+            .ind-main-title { font-size: 36px; }
+            .ind-right { gap: 48px; }
+            .ind-card-text { max-width: 100%; }
+            .ind-card-arrow { display: none; }
+
+            /* Projects Mobile */
+            .projects-section { padding: 40px 24px 80px 24px; }
+            .projects-grid { grid-template-columns: 1fr; gap: 48px; }
+            .project-card:nth-child(even) { margin-top: 0; }
+            .project-title { font-size: 24px; }
+
+            /* Blogs Mobile */
+            .blogs-section { padding: 40px 24px 80px 24px; }
+            .blogs-header { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 40px; }
+            .blogs-grid { grid-template-columns: 1fr; gap: 40px; }
+
+            /* Testimonials Mobile */
+            .testimonials-section { padding: 100px 0; }
+            .testi-header { flex-direction: column; align-items: flex-start; gap: 16px; padding: 0 24px; margin-bottom: 40px; }
+            .testi-section-title { font-size: 36px; }
+            .marquee-bg { font-size: 120px; }
+            .testi-track { gap: 20px; padding: 0 24px; }
+            .testi-card { flex: 0 0 85%; padding: 40px 32px; min-height: auto; border-radius: 24px; scroll-snap-align: start; }
+            .testi-text { font-size: 20px; margin-bottom: 40px; }
+            .quote-icon { width: 32px; height: 32px; margin-bottom: 24px; }
+
+            /* FAQ Mobile */
+            .faq-section { flex-direction: column; padding: 80px 24px; gap: 40px; }
+            .faq-left { position: relative; top: 0; }
+            .faq-left h2 { font-size: 36px; }
+            .faq-label { font-size: 18px; padding: 24px 0; }
+
+            /* Footer Mobile */
+            .footer-visual-spacer { height: 40vh; }
+            .footer-top { flex-direction: column; align-items: flex-start; gap: 40px; padding-bottom: 40px; margin-bottom: 40px; }
+            .footer-giant-btn { width: 100%; justify-content: center; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 40px; }
+            .brand-col { grid-column: auto; }
+            .footer-bottom { flex-direction: column; gap: 24px; text-align: center; }
+            .footer-content { padding: 0 24px 40px 24px; }
+        }
+        
+        @media (max-width: 576px) {
+            .services-title { font-size: 26px; }
+            .service-card { flex: 0 0 85%; }
+            .section-title { font-size: 32px; }
+            .testi-quote { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <nav class="navbar">
+            <div class="nav-logo">Turtles Web</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Case Studies</a></li>
+                <li><a href="#">Insights</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <span class="badge">Trusted by 45+ Founders</span>
+            <h1 class="hero-title">Turtles Web <br><span class="title-italic">We outrank Rabbits</span></h1>
+            <p class="hero-subtitle">We are a premium web agency specializing in high-impact SEO, custom development, and AI automation. Guided by the 80/20 rule, we build powerful digital assets to scale your brand efficiently.</p>
+            <div class="button-group">
+                <a href="#" class="btn btn-primary">Start a Project</a>
+                <a href="#" class="btn btn-secondary">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+        <div class="services-header">
+            <div class="services-header-text">
+                <h2 class="services-title">Services we provide</h2>
+                <p class="services-subtitle">We focus on the 20% of effort that drives 80% of your digital growth, building powerful assets designed to scale your business.</p>
+            </div>
+            <div class="services-nav">
+                <button class="nav-btn prev-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+                <button class="nav-btn next-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+            </div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img-wrapper"><span class="service-number">01</span><img src="https://res.cloudinary.com/djxcfeqsb/image/upload/v1784924091/Kitstarter-Thumb_Squ-scaled-1_yjki3y.png" alt="SEO"></div>
+                <div class="service-info"><h3 class="service-name">SEO & AEO</h3><p class="service-desc">Drive organic traffic and optimize your assets for modern AI search engines.</p></div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrapper"><span class="service-number">02</span><img src="https://res.cloudinary.com/djxcfeqsb/image/upload/v1784924091/Kitstarter-Thumb_Squ-scaled-1_yjki3y.png" alt="Dev"></div>
+                <div class="service-info"><h3 class="service-name">Website Development</h3><p class="service-desc">Building fast, highly responsive, and custom-tailored websites for your brand.</p></div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrapper"><span class="service-number">03</span><img src="https://res.cloudinary.com/djxcfeqsb/image/upload/v1784924091/Kitstarter-Thumb_Squ-scaled-1_yjki3y.png" alt="Brand"></div>
+                <div class="service-info"><h3 class="service-name">Branding & Marketing</h3><p class="service-desc">Crafting compelling brand identities and data-driven marketing campaigns.</p></div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrapper"><span class="service-number">04</span><img src="https://res.cloudinary.com/djxcfeqsb/image/upload/v1784924091/Kitstarter-Thumb_Squ-scaled-1_yjki3y.png" alt="AI"></div>
+                <div class="service-info"><h3 class="service-name">AI Automation</h3><p class="service-desc">Streamlining business operations and boosting efficiency with custom AI workflows.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="editorial-section">
+        <div class="ed-header">
+            <span class="ed-badge">Why Choose Us</span>
+            <h2 class="ed-main-title">The traditional agency model is broken. We fixed it.</h2>
+        </div>
+        <div class="editorial-list">
+            <div class="ed-item">
+                <div class="ed-top"><div class="ed-left"><span class="ed-num">01</span><h3 class="ed-title">100% ROI Guarantee</h3></div><div class="ed-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div>
+                <div class="ed-content-wrapper">
+                    <p class="ed-desc">We are obsessed with your growth. Every strategy we deploy is strictly engineered to bring a measurable, undeniable return on your investment.</p>
+                    <div class="ed-img-mask"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Placeholder-Landscape.png" alt="ROI"></div>
+                </div>
+            </div>
+            <div class="ed-item">
+                <div class="ed-top"><div class="ed-left"><span class="ed-num">02</span><h3 class="ed-title">Flexible Pricing</h3></div><div class="ed-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div>
+                <div class="ed-content-wrapper">
+                    <p class="ed-desc">We don't believe in fixed, rigid pricing. Our services and strategies adapt fluidly based purely on the specific budget and goals of your brand.</p>
+                    <div class="ed-img-mask"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kits-Placeholder-1440-x-800-scaled.png" alt="Pricing"></div>
+                </div>
+            </div>
+            <div class="ed-item">
+                <div class="ed-top"><div class="ed-left"><span class="ed-num">03</span><h3 class="ed-title">Specialized Talent</h3></div><div class="ed-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div></div>
+                <div class="ed-content-wrapper">
+                    <p class="ed-desc">No jacks-of-all-trades. We exclusively hire and deploy elite, vetted freelancers who are highly specialized masters in their respective fields.</p>
+                    <div class="ed-img-mask"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kit-Placeholder-1920x1200-1-scaled-1.png" alt="Talent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="industry-section">
+        <div class="ind-left">
+            <span class="ind-badge">Sectors</span>
+            <h2 class="ind-main-title">Industries we <br> transform.</h2>
+            <p class="ind-desc">Our elite strategies are adaptable, but our expertise runs deep. We partner with ambitious brands across key sectors to dominate their digital landscape.</p>
+        </div>
+        <div class="ind-right">
+            <div class="ind-card">
+                <div class="ind-card-img"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Placeholder-Landscape.png" alt="SaaS"></div>
+                <div class="ind-card-content">
+                    <div class="ind-card-text"><h3 class="ind-card-title">B2B SaaS & Tech</h3><p class="ind-card-desc">Scaling MRR and user acquisition through high-converting funnels and technical SEO.</p></div>
+                    <div class="ind-card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </div>
+            </div>
+            <div class="ind-card">
+                <div class="ind-card-img"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kits-Placeholder-1440-x-800-scaled.png" alt="E-Commerce"></div>
+                <div class="ind-card-content">
+                    <div class="ind-card-text"><h3 class="ind-card-title">E-Commerce & D2C</h3><p class="ind-card-desc">Driving massive conversions and brand loyalty with automated retention workflows.</p></div>
+                    <div class="ind-card-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects-section">
+        <div class="section-heading-wrapper">
+            <span class="section-badge">Case Studies</span>
+            <h2 class="section-title">Selected Works</h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img-wrapper"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kit-Placeholder-1920x1200-1-scaled-1.png" alt="Steel Mumbai"></div>
+                <span class="project-meta">SEO & Web Development</span>
+                <h3 class="project-title">Steel Mumbai</h3>
+                <p class="project-desc">Complete digital transformation for a leading industrial supplier, resulting in a massive increase in organic B2B leads.</p>
+                <a href="#" class="project-link">View Case Study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+            <div class="project-card">
+                <div class="project-img-wrapper"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kit-Placeholder-X2-1280x800-1.png" alt="Shrushti Metal"></div>
+                <span class="project-meta">Branding & Automation</span>
+                <h3 class="project-title">Shrushti Metal</h3>
+                <p class="project-desc">Implemented a custom AI-driven CRM that automated client follow-ups, while completely overhauling their brand identity.</p>
+                <a href="#" class="project-link">View Case Study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOGS SECTION -->
+    <section class="blogs-section">
+        <div class="blogs-header">
+            <div>
+                <span class="section-badge">Insights</span>
+                <h2 class="section-title">Latest Articles</h2>
+            </div>
+            <a href="#" class="btn btn-secondary">View All Post</a>
+        </div>
+        <div class="blogs-grid">
+            <div class="blog-card">
+                <div class="blog-img-wrapper"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kit-Placeholder-1080x-690.png" alt="Blog 1"></div>
+                <div class="blog-meta-wrapper"><span class="blog-tag">SEO</span><span class="blog-date">July 12, 2026</span></div>
+                <h3 class="blog-title">How AEO (Answer Engine Optimization) is replacing traditional SEO</h3>
+                <p class="blog-desc">With AI overviews taking over search results, optimizing for direct answers is no longer optional.</p>
+            </div>
+            <div class="blog-card">
+                <div class="blog-img-wrapper"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Kitstarter_full_screen-Thumb.png" alt="Blog 2"></div>
+                <div class="blog-meta-wrapper"><span class="blog-tag">Web Dev</span><span class="blog-date">June 28, 2026</span></div>
+                <h3 class="blog-title">Why Core Web Vitals are the ultimate metric for your 2026 rebuild</h3>
+                <p class="blog-desc">Speed isn't just about user experience anymore; it's the foundation of high-converting digital assets.</p>
+            </div>
+            <div class="blog-card">
+                <div class="blog-img-wrapper"><img src="https://kit.turtlesweb.com/wp-content/uploads/2026/02/Placeholder-Landscape.png" alt="Blog 3"></div>
+                <div class="blog-meta-wrapper"><span class="blog-tag">AI</span><span class="blog-date">June 15, 2026</span></div>
+                <h3 class="blog-title">Implementing the 80/20 rule in your agency's CRM workflows</h3>
+                <p class="blog-desc">Stop doing manual follow-ups. Here is how custom automation can handle the heavy lifting for your sales team.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KINETIC HORIZONTAL TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="marquee-bg">CLIENT STORIES &nbsp; • &nbsp; CLIENT STORIES &nbsp; • &nbsp; CLIENT STORIES &nbsp; • &nbsp; CLIENT STORIES &nbsp; • &nbsp;</div>
+        
+        <div class="testi-header">
+            <h2 class="testi-section-title">Word on the street.</h2>
+            <div class="testi-drag-hint">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                <span>Swipe to explore</span>
+            </div>
+        </div>
+
+        <div class="testi-track">
+            <div class="testi-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                <p class="testi-text">"Turtles Web completely overhauled our digital presence. Their 80/20 approach meant we stopped wasting money on vanity metrics and started seeing real B2B leads within weeks."</p>
+                <div class="testi-author">
+                    <div class="author-line"></div>
+                    <div><h4 class="author-name">Steel Mumbai</h4><span class="author-role">Industrial Sector Partner</span></div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                <p class="testi-text">"The custom AI CRM they built for us automated hundreds of hours of manual work. It's not just a website; it's a fundamental upgrade to how we operate our entire business."</p>
+                <div class="testi-author">
+                    <div class="author-line"></div>
+                    <div><h4 class="author-name">Shrushti Metal</h4><span class="author-role">Manufacturing Partner</span></div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                <p class="testi-text">"Unmatched technical expertise. They didn't just build an app; they built a scalable infrastructure that handles our massive user load flawlessly. True elite development."</p>
+                <div class="testi-author">
+                    <div class="author-line"></div>
+                    <div><h4 class="author-name">Zelovita</h4><span class="author-role">Technology Partner</span></div>
+                </div>
+            </div>
+            <div style="flex: 0 0 5vw;"></div>
+        </div>
+    </section>
+
+    <!-- BUTTERY SPLIT FAQ -->
+    <section class="faq-section">
+        <div class="faq-left">
+            <h2>Frequently <br>Asked Questions</h2>
+            <p>Everything you need to know about our premium agency model, exactly how we work, and what you can expect when partnering with Turtles Web.</p>
+        </div>
+        <div class="faq-right">
+            <div class="faq-item">
+                <input type="checkbox" id="faq1" class="faq-checkbox">
+                <label for="faq1" class="faq-label">How does your flexible pricing model work?<div class="faq-icon"></div></label>
+                <div class="faq-content"><p>We don't believe in one-size-fits-all retainers. We analyze your specific goals and budget, then map out the exact 20% of effort that will generate 80% of the results. You pay for value and pure ROI, not inflated traditional agency overhead.</p></div>
+            </div>
+            <div class="faq-item">
+                <input type="checkbox" id="faq2" class="faq-checkbox">
+                <label for="faq2" class="faq-label">What is AEO and why do I need it?<div class="faq-icon"></div></label>
+                <div class="faq-content"><p>Answer Engine Optimization (AEO) ensures your brand is the direct answer provided by AI tools like ChatGPT, Gemini, and Google's AI Overviews. Traditional SEO focuses on earning links; AEO focuses on becoming the verified entity that AI algorithms trust to answer user queries.</p></div>
+            </div>
+            <div class="faq-item">
+                <input type="checkbox" id="faq3" class="faq-checkbox">
+                <label for="faq3" class="faq-label">How long does a digital transformation project take?<div class="faq-icon"></div></label>
+                <div class="faq-content"><p>While timelines vary based on structural complexity, our specialized freelance network allows us to move significantly faster than traditional agencies. A standard custom web build typically takes 4-6 weeks, while our custom AI automation integrations can often be deployed in under 14 days.</p></div>
+            </div>
+            <div class="faq-item">
+                <input type="checkbox" id="faq4" class="faq-checkbox">
+                <label for="faq4" class="faq-label">Do you work with clients outside of India?<div class="faq-icon"></div></label>
+                <div class="faq-content"><p>Absolutely. While we are headquartered in Mumbai (MMR 401303), our digital assets, applications, and SEO strategies are built for borderless global scale. We currently partner with ambitious founders and brands worldwide.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CINEMATIC REVEAL FOOTER -->
+    <footer class="site-footer">
+        
+        <!-- The visual spacer handles the image and fades perfectly into black -->
+        <div class="footer-visual-spacer"></div>
+
+        <!-- The content zone is pure black, guaranteeing perfect readability -->
+        <div class="footer-content">
+            
+            <div class="footer-top">
+                <h2 class="footer-huge-text">Ready to outrank <br> <span class="text-italic">rabbits?</span></h2>
+                <a href="#" class="footer-giant-btn">
+                    Start a project 
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+
+            <div class="footer-grid">
+                
+                <div class="brand-col">
+                    <h3 class="footer-logo">Turtles Web</h3>
+                    <p>We focus on the 20% of effort that drives 80% of your digital growth.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@turtlesweb.com">hello@turtlesweb.com</a></li>
+                        <li><a href="tel:+919978672790">+91 9978672790</a></li>
+                        <li><span class="address-text">004/22, D-Avenue, Global City,<br>Virar West, Mumbai MMR 401303</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/turtles-web/">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/theturtlesweb">Instagram</a></li>
+                        <li><a href="https://www.threads.com/@theturtlesweb">Threads</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Turtles Web. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

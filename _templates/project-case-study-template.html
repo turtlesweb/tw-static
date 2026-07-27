@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{SEO_TITLE}}</title>
+    <meta name="description" content="{{SEO_DESCRIPTION}}">
+    <link rel="canonical" href="{{CANONICAL_URL}}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{SEO_TITLE}}">
+    <meta property="og:description" content="{{SEO_DESCRIPTION}}">
+    <meta property="og:url" content="{{CANONICAL_URL}}">
+    <meta property="og:image" content="{{OG_IMAGE}}">
+    <meta property="og:site_name" content="Turtles Web">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{SEO_TITLE}}">
+    <meta name="twitter:description" content="{{SEO_DESCRIPTION}}">
+    <meta name="twitter:image" content="{{OG_IMAGE}}">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/page-project.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {{JSON_LD_SCHEMA}}
+    </script>
+</head>
+<body>
+
+    <!-- STICKY NAVBAR -->
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="nav-logo">Turtles Web</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/case-studies/" class="active">Case Studies</a></li>
+                <li><a href="/blog/">Insights</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- PROJECT HERO -->
+    <header class="project-hero">
+        <span class="project-badge">Case Study</span>
+        <h1 class="project-title">{{TITLE}}</h1>
+        
+        <div class="project-meta-grid">
+            <div class="meta-item">
+                <span class="meta-label">Client</span>
+                <span class="meta-value">{{CLIENT}}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Services</span>
+                <span class="meta-value">{{SERVICES}}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Timeline</span>
+                <span class="meta-value">{{TIMELINE}}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Live Site</span>
+                <a href="{{LIVE_SITE_URL}}" target="_blank" rel="noopener" class="meta-value" style="text-decoration: underline;">{{LIVE_SITE_DISPLAY}}</a>
+            </div>
+        </div>
+
+        <div class="project-main-image">
+            <img src="{{HERO_IMAGE}}" alt="{{TITLE}} Hero Image">
+        </div>
+    </header>
+
+    <!-- THE CHALLENGE -->
+    <section class="text-section">
+        <div class="ts-left">
+            <h2>{{CHALLENGE_TITLE}}</h2>
+        </div>
+        <div class="ts-right">
+            {{CHALLENGE_BODY}}
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            {{GALLERY_MARKUP}}
+        </div>
+    </section>
+
+    <!-- THE SOLUTION -->
+    <section class="text-section" style="padding-top: 40px;">
+        <div class="ts-left">
+            <h2>{{SOLUTION_TITLE}}</h2>
+        </div>
+        <div class="ts-right">
+            {{SOLUTION_BODY}}
+        </div>
+    </section>
+
+    <!-- DARK MODE RESULTS -->
+    <section class="results-section">
+        <div class="results-container">
+            <h2 class="results-header">{{RESULTS_HEADER}}</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{STAT_1_NUM}}</div>
+                    <div class="stat-label">{{STAT_1_DESC}}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{STAT_2_NUM}}</div>
+                    <div class="stat-label">{{STAT_2_DESC}}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{STAT_3_NUM}}</div>
+                    <div class="stat-label">{{STAT_3_DESC}}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEXT PROJECT CTA -->
+    <section class="next-project">
+        <span class="np-label">Next Case Study</span>
+        <a href="{{NEXT_PROJECT_URL}}" class="np-title">
+            {{NEXT_PROJECT_TITLE}}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+    </section>
+
+    <!-- CINEMATIC REVEAL FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-visual-spacer"></div>
+        <div class="footer-content">
+            <div class="footer-top">
+                <h2 class="footer-huge-text">Ready to outrank <br> <span class="text-italic">rabbits?</span></h2>
+                <a href="/pricing/" class="footer-giant-btn">Start a project →</a>
+            </div>
+
+            <div class="footer-grid">
+                <div class="brand-col">
+                    <h3 class="footer-logo">Turtles Web</h3>
+                    <p>We focus on the 20% of effort that drives 80% of your digital growth.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@turtlesweb.com">hello@turtlesweb.com</a></li>
+                        <li><a href="tel:+919978672790">+91 9978672790</a></li>
+                        <li><span class="address-text">004/22, D-Avenue, Global City,<br>Virar West, Mumbai MMR 401303</span></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/turtles-web/">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/theturtlesweb">Instagram</a></li>
+                        <li><a href="https://www.threads.com/@theturtlesweb">Threads</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Turtles Web. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

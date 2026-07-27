@@ -1,0 +1,14 @@
+{
+  "name": "turtles-web",
+  "version": "1.0.0",
+  "description": "SEO-optimized static website for Turtles Web - Cloudflare Pages Compatible",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx wrangler pages dev .",
+    "preview": "npx wrangler pages dev .",
+    "deploy": "npx wrangler pages deploy ."
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

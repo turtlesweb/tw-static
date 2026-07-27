@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights & Articles | Turtles Web</title>
+    <meta name="description" content="Explore cutting-edge insights on SEO, AEO, Web Development, AI Automation, and digital growth strategies by Turtles Web.">
+    <link rel="canonical" href="https://turtlesweb.com/blog/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Insights & Articles | Turtles Web">
+    <meta property="og:description" content="Our thoughts on cutting-edge SEO, AEO, clean web architecture, and workflow optimizations.">
+    <meta property="og:url" content="https://turtlesweb.com/blog/">
+    <meta property="og:image" content="https://res.cloudinary.com/djxcfeqsb/image/upload/v1784916799/Valley_with_dirt_path_2K_202607242106_wd1l5a.jpg">
+    <meta property="og:site_name" content="Turtles Web">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Insights & Articles | Turtles Web">
+    <meta name="twitter:description" content="Insights on SEO, AEO, Web Development, and AI Automation by Turtles Web.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/djxcfeqsb/image/upload/v1784916799/Valley_with_dirt_path_2K_202607242106_wd1l5a.jpg">
+
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/page-blog.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Insights & Articles | Turtles Web",
+      "url": "https://turtlesweb.com/blog/",
+      "description": "Our thoughts on cutting-edge SEO, AEO, clean web architecture, and workflow optimizations.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://turtlesweb.com/blog/how-aeo-is-replacing-traditional-seo/"
+          }
+        ]
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://turtlesweb.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://turtlesweb.com/blog/"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- HEADER / FLOATING NAVIGATION -->
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="nav-logo">Turtles Web</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/case-studies/">Case Studies</a></li>
+                <li><a href="/blog/" class="active">Insights</a></li>
+                <li><a href="/contact/">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ARCHIVE HERO -->
+    <section class="blog-archive-hero">
+        <span class="hero-badge">Insights & Strategies</span>
+        <h1 class="hero-title">The Slow & Steady <br><span class="title-italic">Dominance</span></h1>
+        <p class="hero-subtitle">Our thoughts on cutting-edge SEO, AEO, clean web architecture, and workflow optimizations that yield long-term compound growth.</p>
+    </section>
+
+    <!-- SEARCH & FILTER CONTROLS -->
+    <section class="archive-controls">
+        <div class="search-bar-wrapper">
+            <input type="text" id="search-input" class="search-input" placeholder="Search articles, topics, tutorials...">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+
+        <div class="filter-row">
+            <!-- Categories Filter -->
+            <div class="filter-group">
+                <span class="filter-label">Category</span>
+                <div class="filter-pills" id="category-container">
+                    <button class="pill-btn active" data-category="all">All</button>
+                    <button class="pill-btn" data-category="SEO">SEO & AEO</button>
+                    <button class="pill-btn" data-category="Web Dev">Web Dev</button>
+                    <button class="pill-btn" data-category="AI">AI & Automation</button>
+                    <button class="pill-btn" data-category="Branding">Branding</button>
+                </div>
+            </div>
+
+            <!-- Tags Filter (Multi-select) -->
+            <div class="filter-group">
+                <span class="filter-label">Filter Tags</span>
+                <div class="tag-pills" id="tag-container">
+                    <button class="tag-btn" data-tag="AEO">#AEO</button>
+                    <button class="tag-btn" data-tag="CoreWebVitals">#CoreWebVitals</button>
+                    <button class="tag-btn" data-tag="Workflows">#Workflows</button>
+                    <button class="tag-btn" data-tag="SaaS">#SaaS</button>
+                    <button class="tag-btn" data-tag="B2B">#B2B</button>
+                    <button class="tag-btn" data-tag="UX">#UX</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-meta">
+            <div class="results-count" id="results-count">Showing 6 articles</div>
+            <button class="btn-clear" id="clear-filters">Clear all filters</button>
+        </div>
+    </section>
+
+    <!-- BLOG POSTS GRID & LOADER -->
+    <section class="archive-grid-section">
+        <div class="spinner-wrapper" id="grid-spinner">
+            <div class="spinner"></div>
+        </div>
+
+        <div class="blogs-grid" id="blogs-archive-grid">
+            <!-- Rendered by blog-archive.js -->
+        </div>
+
+        <div class="empty-state" id="empty-state">
+            <h3>No matching resources</h3>
+            <p>Try refining your filters or resetting search parameters.</p>
+        </div>
+    </section>
+
+    <!-- CINEMATIC REVEAL FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-visual-spacer"></div>
+        <div class="footer-content">
+            <div class="footer-top">
+                <h2 class="footer-huge-text">Ready to outrank <br> <span class="text-italic">rabbits?</span></h2>
+                <a href="/pricing/" class="footer-giant-btn">
+                    Start a project 
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+
+            <div class="footer-grid">
+                <div class="brand-col">
+                    <h3 class="footer-logo">Turtles Web</h3>
+                    <p>We focus on the 20% of effort that drives 80% of your digital growth.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@turtlesweb.com">hello@turtlesweb.com</a></li>
+                        <li><a href="tel:+919978672790">+91 9978672790</a></li>
+                        <li><span class="address-text">004/22, D-Avenue, Global City,<br>Virar West, Mumbai MMR 401303</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/turtles-web/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/theturtlesweb" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.threads.com/@theturtlesweb" target="_blank" rel="noopener">Threads</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Turtles Web. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/blog-archive.js"></script>
+</body>
+</html>
