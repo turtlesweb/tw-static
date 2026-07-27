@@ -5,10 +5,6 @@
   "main": "index.html",
   "scripts": {
     "dev": "npx wrangler pages dev .",
-    "preview": "npx wrangler pages dev .",
-    "deploy": "npx wrangler pages deploy ."
-  },
-  "devDependencies": {
-    "wrangler": "^3.0.0"
+    "preview": "npx wrangler pages dev ."
   }
 }
