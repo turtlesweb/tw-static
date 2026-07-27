@@ -1,8 +1,2 @@
-# Cloudflare Pages Redirects & Clean URL Rewrites
-
-# Custom 404 Error Page Rule
-/*  /404.html  404
-
-# Force trailing slashes or clean URLs if needed
-# /blog  /blog/  301
-# /contact  /contact/  301
+# Cloudflare Pages Redirects
+# Cloudflare Pages automatically serves /404.html for non-existent pages out of the box.
